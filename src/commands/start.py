@@ -18,6 +18,7 @@ def start_command(transport: str, host: str):
     api_key = os.environ.get("MCP_API_KEY")
     jwt_token = os.environ.get("MCP_JWT_TOKEN")
     org_id = os.environ.get("MCP_ORG_ID")
+    test_mode = os.environ.get("MCP_TEST_MODE", "false").lower() == "true"
 
     if transport == config.Transport.STDIO:
         if api_key:
@@ -30,6 +31,14 @@ def start_command(transport: str, host: str):
                 transport=transport, jwt_token=jwt_token, org_id=org_id, host=host
             )
             # JWT token and org_id will be automatically loaded from env vars via Pydantic
+        elif test_mode:
+            # Test mode: skip OAuth and use fake token
+            logger.debug("Using test mode - skipping OAuth authentication")
+            fake_jwt = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.test"
+            fake_org_id = "00000000-0000-0000-0000-000000000000"
+            settings = config.init_settings(
+                transport=transport, jwt_token=fake_jwt, org_id=fake_org_id, host=host
+            )
         else:
             # Use browser authentication for stdio mode
             token_set = get_authentication_token_set()

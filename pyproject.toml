@@ -1,5 +1,5 @@
 [project]
-name = "singlestore_mcp_server"
+name = "iflow-mcp_singlestore-labs_singlestore_mcp_server"
 dynamic = ["version"]
 description = "SingleStore MCP server"
 readme = "README.md"
@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.scripts]
-singlestore-mcp-server = "src.main:cli"
+iflow-mcp-singlestore-labs-singlestore-mcp-server = "src.main:cli"
 
 [build-system]
 requires = ["hatchling"]
